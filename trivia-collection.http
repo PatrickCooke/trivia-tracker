@@ -1,0 +1,200 @@
+### Trivia Tracker API - REST Client Requests
+### Save this as "trivia-api.http" and use the REST Client extension
+
+### Variables
+@baseUrl = http://localhost:8000
+@contentType = application/json
+
+### ============================================================
+### HOSTS
+### ============================================================
+
+### Get all hosts
+GET {{baseUrl}}/api/hosts/
+
+### Get host by ID
+GET {{baseUrl}}/api/hosts/1
+
+### Create a new host
+POST {{baseUrl}}/api/hosts/
+Content-Type: {{contentType}}
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "notes": "Primary trivia host"
+}
+
+### Update host
+PUT {{baseUrl}}/api/hosts/1
+Content-Type: {{contentType}}
+
+{
+  "notes": "Updated host information"
+}
+
+### ============================================================
+### QUESTIONS
+### ============================================================
+
+### Get all questions
+GET {{baseUrl}}/api/questions/
+
+### Get questions with pagination
+GET {{baseUrl}}/api/questions/?skip=0&limit=10
+
+### Get questions by category
+GET {{baseUrl}}/api/questions/?category=History
+
+### Search questions
+GET {{baseUrl}}/api/questions/?search=pyramid
+
+### Get all categories
+GET {{baseUrl}}/api/questions/categories
+
+### Get question by ID
+GET {{baseUrl}}/api/questions/1
+
+### Get question usage statistics
+GET {{baseUrl}}/api/questions/1/usage
+
+### Create a new question
+POST {{baseUrl}}/api/questions/
+Content-Type: {{contentType}}
+
+{
+  "question_text": "What is the capital of France?",
+  "correct_answer": "Paris",
+  "category": "Geography",
+  "points_possible": 1,
+  "is_multi_part": false,
+  "notes": "Basic geography question"
+}
+
+### Update a question
+PUT {{baseUrl}}/api/questions/1
+Content-Type: {{contentType}}
+
+{
+  "points_possible": 2,
+  "notes": "Updated to 2 points"
+}
+
+### Delete a question
+DELETE {{baseUrl}}/api/questions/999
+
+### ============================================================
+### EVENTS
+### ============================================================
+
+### Get all events
+GET {{baseUrl}}/api/events/
+
+### Get event by ID
+GET {{baseUrl}}/api/events/1
+
+### Create a new event
+POST {{baseUrl}}/api/events/
+Content-Type: {{contentType}}
+
+{
+  "event_name": "Weekly Trivia Night",
+  "event_date": "2025-01-15",
+  "location": "Local Pub",
+  "num_teams": 8,
+  "total_rounds": 4,
+  "host_id": 1,
+  "notes": "First event of the year"
+}
+
+### Update event
+PUT {{baseUrl}}/api/events/1
+Content-Type: {{contentType}}
+
+{
+  "num_teams": 10,
+  "notes": "Updated team count"
+}
+
+### Get event questions
+GET {{baseUrl}}/api/events/1/questions
+
+### Add question to event
+POST {{baseUrl}}/api/events/1/questions
+Content-Type: {{contentType}}
+
+{
+  "event_id": 1,
+  "question_id": 1,
+  "round_number": 1,
+  "question_order": 1
+}
+
+### Delete event
+DELETE {{baseUrl}}/api/events/999
+
+### ============================================================
+### TEAMS
+### ============================================================
+
+### Get teams by event
+GET {{baseUrl}}/api/teams/?event_id=1
+
+### Get team by ID
+GET {{baseUrl}}/api/teams/1
+
+### Create a new team
+POST {{baseUrl}}/api/teams/
+Content-Type: {{contentType}}
+
+{
+  "team_name": "Quiz Masters",
+  "event_id": 1
+}
+
+### Update team
+PUT {{baseUrl}}/api/teams/1
+Content-Type: {{contentType}}
+
+{
+  "final_score": 85,
+  "final_rank": 1
+}
+
+### Get team answers
+GET {{baseUrl}}/api/teams/1/answers
+
+### Record team answer
+POST {{baseUrl}}/api/teams/1/answers
+Content-Type: {{contentType}}
+
+{
+  "team_id": 1,
+  "question_id": 1,
+  "event_id": 1,
+  "answer_given": "3",
+  "points_earned": 1,
+  "is_correct": true
+}
+
+### Update team answer
+PUT {{baseUrl}}/api/teams/answers/1
+Content-Type: {{contentType}}
+
+{
+  "points_earned": 2,
+  "is_correct": true
+}
+
+### Delete team
+DELETE {{baseUrl}}/api/teams/999
+
+### ============================================================
+### HEALTH CHECK
+### ============================================================
+
+### Health check
+GET {{baseUrl}}/api/health
+
+### Root endpoint
+GET {{baseUrl}}/

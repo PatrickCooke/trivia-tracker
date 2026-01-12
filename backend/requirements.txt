@@ -1,0 +1,20 @@
+# Trivia Question Tracker - Python Dependencies
+
+# Core framework
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+
+# Database
+sqlalchemy==2.0.36
+alembic==1.14.0
+
+# Validation (included with FastAPI but listed for clarity)
+pydantic==2.10.0
+
+# Environment variables
+python-dotenv==1.0.1
+
+# Development tools (optional but recommended)
+pytest==8.3.0
+pytest-asyncio==0.24.0
+httpx==0.28.0  # For testing FastAPI endpoints
